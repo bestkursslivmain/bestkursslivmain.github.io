@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111" />
+    <title>Поиск по курсам</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="headerbar">
+        <a class="brand" id="brandLink" href="#" title="На главную" aria-label="На главную">
+          <img
+            class="brand__logo"
+            src="images/logo.jpg"
+            alt="Логотип"
+            width="44"
+            height="44"
+          />
+        </a>
+        <a
+          class="tg-link"
+          href="https://ttttt.me/bestkurssliv1"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Telegram-канал"
+        >
+          <img
+            src="images/telegram.png"
+            alt="Telegram-канал"
+            width="44"
+            height="44"
+          />
+        </a>
+      </div>
+      <div class="topbar__inner">
+        <div class="search">
+          <input
+            type="text"
+            id="search"
+            placeholder="Искать курсы"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Поиск по курсам"
+          />
+          <button id="clearSearch" type="button" title="Очистить" aria-label="Очистить поиск">
+            &times;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="panel panel--categories">
+          <p class="panel__title">Категория</p>
+          <div id="categoryList" class="panel__list" role="listbox" aria-label="Категории"></div>
+        </div>
+        <div class="panel panel--sort">
+          <p class="panel__title">Сортировка</p>
+          <div class="sort-row">
+            <span class="sort-row__label">По алфавиту</span>
+            <div class="sort-row__buttons">
+              <button type="button" class="sort-btn" data-alpha="asc">А–Я</button>
+              <button type="button" class="sort-btn" data-alpha="desc">Я–А</button>
+            </div>
+          </div>
+          <div class="sort-row">
+            <span class="sort-row__label">По дате</span>
+            <div class="sort-row__buttons">
+              <button type="button" class="sort-btn" data-date="none">–</button>
+              <button type="button" class="sort-btn" data-date="new">новые</button>
+              <button type="button" class="sort-btn" data-date="old">старые</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <details class="mobile-categories">
+          <summary id="mobileSummary">Категория</summary>
+          <div id="mobileCategoryList" class="panel__list"></div>
+        </details>
+
+        <details class="mobile-sort">
+          <summary id="mobileSortSummary">Сортировка</summary>
+          <div class="mobile-sort__body">
+            <div class="sort-row">
+              <span class="sort-row__label">По алфавиту</span>
+              <div class="sort-row__buttons">
+                <button type="button" class="sort-btn" data-alpha="asc">А–Я</button>
+                <button type="button" class="sort-btn" data-alpha="desc">Я–А</button>
+              </div>
+            </div>
+            <div class="sort-row">
+              <span class="sort-row__label">По дате</span>
+              <div class="sort-row__buttons">
+                <button type="button" class="sort-btn" data-date="none">–</button>
+                <button type="button" class="sort-btn" data-date="new">новые</button>
+                <button type="button" class="sort-btn" data-date="old">старые</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <section id="resultsBlock" class="results" hidden>
+          <p id="resultsCount" class="results__count"></p>
+          <ul id="results" class="results__list"></ul>
+          <button id="showMore" type="button" class="show-more" hidden></button>
+        </section>
+
+        <section id="notFound" class="not-found" hidden>
+          <span>Ничего не найдено 😭</span><br />
+          Убедитесь, что все слова написаны без ошибок.<br />
+          Попробуйте использовать другие ключевые слова или выбрать другую категорию.
+        </section>
+
+        <section id="hint" class="hint">
+          <p>Выберите категорию слева или введите запрос в строку поиска.</p>
+          <p class="hint__total" id="totalCount"></p>
+        </section>
+      </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
